@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suraj Enterprise - New Year 2027 Express</title>
+<style>
+  body {
+    background-color: #090909;
+    color: #33ff33;
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .dos-window {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 760px;
+    background-color: #000000;
+    border: 2px solid #33ff33;
+    box-shadow: 0 0 25px rgba(51, 255, 51, 0.25);
+    padding: 25px;
+    border-radius: 4px;
+  }
+  .dos-header {
+    border-bottom: 1px dashed #33ff33;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #a3ffa3;
+    display: flex;
+    justify-content: space-between;
+  }
+  .prompt-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #ffffff;
+    margin-bottom: 15px;
+    text-shadow: 0 0 8px rgba(51, 255, 51, 0.6);
+  }
+  .input-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .dos-input {
+    flex: 1;
+    min-width: 220px;
+    background-color: #051405;
+    border: 1px solid #33ff33;
+    color: #33ff33;
+    padding: 12px 15px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 16px;
+    outline: none;
+  }
+  .dos-input::placeholder {
+    color: #1f7a1f;
+  }
+  .dos-input:focus {
+    box-shadow: 0 0 10px rgba(51, 255, 51, 0.5);
+  }
+  .btn-run {
+    background-color: #33ff33;
+    color: #000000;
+    border: none;
+    padding: 12px 22px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .btn-run:hover {
+    background-color: #ffffff;
+    box-shadow: 0 0 15px #33ff33;
+  }
+  .btn-run:disabled {
+    background-color: #184d18;
+    color: #000000;
+    cursor: not-allowed;
+  }
+  .train-stage {
+    background-color: #050f05;
+    border: 1px solid #1f661f;
+    padding: 15px;
+    margin-bottom: 20px;
+    display: none;
+  }
+  .ascii-train {
+    font-size: 12px;
+    line-height: 1.2;
+    color: #55ff55;
+    white-space: pre;
+    overflow-x: hidden;
+    margin-bottom: 12px;
+  }
+  .track-line {
+    color: #888888;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .month-blocks {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+  }
+  @media (max-width: 600px) {
+    .month-blocks {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .block {
+    border: 1px solid #1f5c1f;
+    padding: 6px 4px;
+    text-align: center;
+    font-size: 12px;
+    color: #297a29;
+    background-color: #020802;
+    transition: all 0.25s;
+  }
+  .block.active {
+    background-color: #33ff33;
+    color: #000000;
+    font-weight: bold;
+    box-shadow: 0 0 12px #33ff33;
+    transform: scale(1.05);
+  }
+  .block.passed {
+    border-color: #33ff33;
+    color: #33ff33;
+    background-color: #0b260b;
+  }
+  .milestone-status {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #a3ffa3;
+    min-height: 20px;
+  }
+  #final-message {
+    margin-top: 15px;
+    font-size: 16px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    color: #ffffff;
+  }
+  .highlight-gold {
+    color: #ffff55;
+    font-weight: bold;
+  }
+  .highlight-green {
+    color: #33ff33;
+    font-weight: bold;
+  }
+  .cursor {
+    display: inline-block;
+    width: 10px;
+    height: 18px;
+    background-color: #33ff33;
+    animation: blink 0.8s infinite;
+    vertical-align: middle;
+  }
+  @keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  .share-container {
+    margin-top: 22px;
+    display: none;
+    border-top: 1px dashed #1f661f;
+    padding-top: 18px;
+  }
+  .btn-whatsapp {
+    background-color: #25D366;
+    color: #000000;
+    border: none;
+    padding: 12px 24px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 3px;
+    transition: all 0.2s;
+  }
+  .btn-whatsapp:hover {
+    background-color: #ffffff;
+    box-shadow: 0 0 15px #25D366;
+  }
+  .flower-particle {
+    position: fixed;
+    top: -40px;
+    z-index: 9999;
+    user-select: none;
+    pointer-events: none;
+    animation: fallAndSway linear forwards;
+  }
+  @keyframes fallAndSway {
+    0% {
+      transform: translateY(0vh) rotate(0deg) translateX(0px);
+      opacity: 1;
+    }
+    50% {
+      transform: translateY(50vh) rotate(180deg) translateX(25px);
+    }
+    100% {
+      transform: translateY(108vh) rotate(360deg) translateX(-20px);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="dos-window">
+  <div class="dos-header">
+    <span>MS-DOS Prompt - SURAJ_EXPRESS_2027.EXE</span>
+    <span>[v2027.2]</span>
+  </div>
+
+  <div class="prompt-title">
+    &gt; Enter your Name to See New Year Bonanja...!
+  </div>
+
+  <div class="input-group">
+    <input type="text" id="clientName" class="dos-input" placeholder="Type Your Name / Organization..." autocomplete="off">
+    <button id="runBtn" class="btn-run" onclick="startTrainJourney()">&#9654; Execute New Year Bonanja...</button>
+  </div>
+
+  <div id="trainStage" class="train-stage">
+    <div id="asciiTrain" class="ascii-train"></div>
+    <div class="track-line">========================================================================</div>
+    <div id="monthGrid" class="month-blocks"></div>
+    <div id="milestoneText" class="milestone-status"></div>
+  </div>
+
+  <div id="final-message">C:\SURAJ_ENTERPRISE&gt; <span class="cursor"></span></div>
+
+  <div id="shareContainer" class="share-container">
+    <button class="btn-whatsapp" onclick="shareOnWhatsApp()">
+      &#128242; Share on WhatsApp
+    </button>
+  </div>
+</div>
+
+<script>
+  let activeClientName = "Valued Partner";
+
+  const journeyStops = [
+    { month: "JAN '26", log: "[STATION 01] Boarding 2026 Express — Kickstarting Digital Vision..." },
+    { month: "FEB '26", log: "[STATION 02] Deploying Modern Web & Mobile App Experiences..." },
+    { month: "MAR '26", log: "[STATION 03] Scaling Secure Cloud Infrastructure..." },
+    { month: "APR '26", log: "[STATION 04] Integrating Smart AI Automation Workflows..." },
+    { month: "MAY '26", log: "[STATION 05] Streamlining Operations with ERP Systems..." },
+    { month: "JUN '26", log: "[STATION 06] Connecting Teams via Custom CRM Solutions..." },
+    { month: "JUL '26", log: "[STATION 07] Powering Enterprise Agility with Microsoft Dynamics 365..." },
+    { month: "AUG '26", log: "[STATION 08] Strategic IT Consulting & Architecture Upgrades..." },
+    { month: "SEP '26", log: "[STATION 09] Amplifying Brand Reach with Digital Marketing..." },
+    { month: "OCT '26", log: "[STATION 10] High-Speed Performance & Zero-Downtime Milestones..." },
+    { month: "NOV '26", log: "[STATION 11] Delivering Excellence & Building Lasting Trust..." },
+    { month: "DEC '26", log: "[STATION 12] Approaching Terminal 2027 — Preparing New Year Bonanza!" }
+  ];
+
+  function renderTrainFrame(step) {
+    const pad = " ".repeat(step * 3);
+    return (
+      pad + "      ____  ___________   ___________   ___________\n" +
+      pad + "     |    | |  2026   |   |  SURAJ  |   |  TECH   |\n" +
+      pad + "   __|____|_|_________|___|_________|___|_________|\n" +
+      pad + "  /  o  o     o     o       o     o       o     o  \\"
+    );
+  }
+
+  function showerFlowers() {
+    const flowers = ["🌸", "🌺", "🌼", "🌻", "🌷", "💐", "✨", "🎉"];
+    const totalFlowers = 45;
+
+    for (let i = 0; i < totalFlowers; i++) {
+      setTimeout(() => {
+        const flower = document.createElement("div");
+        flower.className = "flower-particle";
+        flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+        flower.style.left = Math.random() * 98 + "vw";
+        flower.style.fontSize = (Math.random() * 16 + 18) + "px";
+        flower.style.animationDuration = (Math.random() * 2.5 + 3) + "s";
+        document.body.appendChild(flower);
+
+        setTimeout(() => {
+          flower.remove();
+        }, 5500);
+      }, i * 110);
+    }
+  }
+
+  function startTrainJourney() {
+    const nameInput = document.getElementById("clientName").value.trim();
+    activeClientName = nameInput !== "" ? nameInput : "Valued Partner";
+    const btn = document.getElementById("runBtn");
+    const trainStage = document.getElementById("trainStage");
+    const monthGrid = document.getElementById("monthGrid");
+    const milestoneText = document.getElementById("milestoneText");
+    const asciiTrain = document.getElementById("asciiTrain");
+    const finalMessage = document.getElementById("final-message");
+    const shareContainer = document.getElementById("shareContainer");
+
+    btn.disabled = true;
+    btn.innerText = "🚆 Express Running...";
+    trainStage.style.display = "block";
+    shareContainer.style.display = "none";
+    finalMessage.innerHTML = "";
+
+    monthGrid.innerHTML = "";
+    journeyStops.forEach((stop, index) => {
+      const div = document.createElement("div");
+      div.className = "block";
+      div.id = "month-" + index;
+      div.innerText = stop.month;
+      monthGrid.appendChild(div);
+    });
+
+    let currentStep = 0;
+
+    const interval = setInterval(() => {
+      if (currentStep > 0) {
+        const prevBlock = document.getElementById("month-" + (currentStep - 1));
+        prevBlock.classList.remove("active");
+        prevBlock.classList.add("passed");
+      }
+
+      if (currentStep < journeyStops.length) {
+        const currBlock = document.getElementById("month-" + currentStep);
+        currBlock.classList.add("active");
+        asciiTrain.textContent = renderTrainFrame(currentStep);
+        milestoneText.innerText = journeyStops[currentStep].log;
+        currentStep++;
+      } else {
+        clearInterval(interval);
+        milestoneText.innerText = "[ARRIVED] Destination 2027 Reached Successfully! 🌸🎉";
+        showerFlowers();
+        showFinalGreeting(activeClientName, btn, finalMessage, shareContainer);
+      }
+    }, 450);
+  }
+
+  function showFinalGreeting(clientName, btn, finalMessage, shareContainer) {
+    const messageLines = [
+      "================================================================",
+      `🌸✨ Happy New Year 2027, ${clientName}! ✨🌸`,
+      "================================================================",
+      "Thank you for being connected with Suraj Enterprise!",
+      "Stay for Excellence!",
+      "Innovate • Integrate • Elevate!",
+      "\nC:\\SURAJ_ENTERPRISE> Ready for a phenomenal 2027 together!"
+    ];
+
+    const fullText = messageLines.join("\n");
+    let i = 0;
+
+    function typeWriter() {
+      if (i < fullText.length) {
+        let currentStr = fullText.substring(0, i + 1);
+        currentStr = currentStr
+          .replace(`Happy New Year 2027, ${clientName}!`, `<span class="highlight-gold">Happy New Year 2027, ${clientName}!</span>`)
+          .replace("Suraj Enterprise!", `<span class="highlight-green">Suraj Enterprise!</span>`)
+          .replace("Innovate • Integrate • Elevate!", `<span class="highlight-green">Innovate • Integrate • Elevate!</span>`);
+
+        finalMessage.innerHTML = currentStr + '<span class="cursor"></span>';
+        i++;
+        setTimeout(typeWriter, 20);
+      } else {
+        btn.disabled = false;
+        btn.innerText = "↻ Replay Journey";
+        shareContainer.style.display = "block";
+      }
+    }
+
+    typeWriter();
+  }
+
+  function shareOnWhatsApp() {
+    const pageUrl = window.location.href.startsWith("http") ? `\n\nExperience it live here: ${window.location.href}` : "";
+    const shareText =
+      `🌸✨ *Happy New Year 2027!* ✨🌸\n\n` +
+      `Thank you for being connected with *Suraj Enterprise*!\n` +
+      `Stay for Excellence!\n` +
+      `*Innovate • Integrate • Elevate!* 🚀` +
+      pageUrl;
+
+    const whatsappUrl = "https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText);
+    window.open(whatsappUrl, "_blank");
+  }
+</script>
+
+</body>
+</html>
