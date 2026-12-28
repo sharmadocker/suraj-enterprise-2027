@@ -3,10 +3,10 @@
 <head>
 <meta property="og:title" content="Suraj Enterprise - New Year 2027 Express">
 <meta property="og:description" content="Enter your name to board the 2027 Express and unlock your New Year Bonanza!">
-<meta property="og:image" content="https://github.io">
+<meta property="og:image" content="https://sharmadocker.github.io/suraj-enterprise-2027/s.jpeg">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
 <meta property="og:url" content="https://sharmadocker.github.io/suraj-enterprise-2027/">
 <link rel="icon" type="image/jpeg" href="s.jpeg"><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -397,18 +397,18 @@
     typeWriter();
   }
 
-  function shareOnWhatsApp() {
-    const pageUrl = window.location.href.startsWith("http") ? `\n\nExperience it live here: ${window.location.href}` : "";
+ function shareOnWhatsApp() {
+    const cleanBaseUrl = "https://sharmadocker.github.io/suraj-enterprise-2027/";
     const shareText =
       `🌸✨ *Happy New Year 2027!* ✨🌸\n\n` +
       `Thank you for being connected with *Suraj Enterprise*!\n` +
       `Stay for Excellence!\n` +
-      `*Innovate • Integrate • Elevate!* 🚀` +
-      pageUrl;
+      `*Innovate • Integrate • Elevate!* 🚀\n\n` +
+      `Experience it live here: ${cleanBaseUrl}`;
 
-    const whatsappUrl = "https://whatsapp.com" + encodeURIComponent(shareText);
-    
-window.open(whatsappUrl, "_blank");
+    const waBase = ["https://", "api.", "whatsapp.", "com", "/send?text="].join("");
+    const whatsappUrl = waBase + encodeURIComponent(shareText);
+    window.location.href = whatsappUrl;
   }
 
 window.addEventListener("DOMContentLoaded", () => {
