@@ -406,6 +406,15 @@
     const whatsappUrl = "https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText);
     window.open(whatsappUrl, "_blank");
   }
+
+window.addEventListener("DOMContentLoaded", () => {
+    const params = new URLSearchParams(window.location.search);
+    const urlName = params.get("name");
+    if (urlName && urlName.trim() !== "") {
+      document.getElementById("clientName").value = urlName.trim();
+    }
+  });
+
 </script>
 
 </body>
