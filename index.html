@@ -150,14 +150,30 @@
     border-bottom: 1px dashed #7a4b18;
     padding-bottom: 8px;
   }
+.train-viewport {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 4px 0 6px 0;
+  }
   .ascii-train {
-    font-size: 12px;
+    display: inline-block;
+    font-size: 11px;
     line-height: 1.2;
     color: #ffbb66;
     white-space: pre;
-    overflow-x: hidden;
-    margin-bottom: 6px;
+    animation: trainCruise 7s linear infinite;
   }
+  @media (max-width: 480px) {
+    .ascii-train {
+      font-size: 9.5px;
+    }
+  }
+  @keyframes trainCruise {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
   .railway-track {
     height: 8px;
     background: repeating-linear-gradient(
@@ -432,7 +448,9 @@
       <span>🚆 SURAJ 2027 EXPRESS — LIVE ROUTE</span>
       <span id="progressPercent">0% COMPLETED</span>
     </div>
-    <div id="asciiTrain" class="ascii-train"></div>
+    <div class="train-viewport">
+      <div id="asciiTrain" class="ascii-train"></div>
+    </div>
     <div id="railwayTrack" class="railway-track"></div>
     <div id="monthGrid" class="train-consist"></div>
     <div id="milestoneText" class="milestone-status"></div>
@@ -466,16 +484,15 @@
   ];
 
   function renderTrainFrame(step) {
-    const pad = " ".repeat(step * 3);
-    const smoke = step % 2 === 0 ? "  (o) (O)" : " (O)   (o)";
-    return (
-      pad + "    " + smoke + "\n" +
-      pad + "      ____  ___________   ___________   ___________\n" +
-      pad + "     |    | |  2027   |   |  SURAJ  |   | EXPRESS |\n" +
-      pad + "   __|____|_|_________|___|_________|___|_________|\n" +
-      pad + "  /  o  o     o     o       o     o       o     o  \\"
-    );
-  }
+  const smoke = step % 2 === 0 ? "      (o) (O)" : "     (O)   (o)";
+  return (
+    smoke + "\n" +
+    "      ____  ___________   ________________   ___________\n" +
+    "     |    | |  SURAJ  |   |  ENTERPRISE  |   |   2027  |\n" +
+    "   __|____|_|_________|___|______________|___|_________|\n" +
+    "  /  o  o     o     o       o     o       o     o  \\"
+  );
+}
 
   function showerFlowers() {
     const flowers = ["🌸", "🌺", "🌼", "🌻", "🌷", "💐", "✨", "🎉"];
