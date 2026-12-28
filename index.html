@@ -3,18 +3,20 @@
 <head>
 <meta property="og:title" content="Suraj Enterprise - New Year 2027 Express">
 <meta property="og:description" content="Enter your name to board the 2027 Express and unlock your New Year Bonanza!">
-<meta property="og:image" content="https://sharmadocker.github.io/suraj-enterprise-2027/s.jpeg">
+<meta property="og:image" content="https://github.io">
+<meta property="og:image:secure_url" content="https://github.io">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="600">
-<meta property="og:url" content="https://sharmadocker.github.io/suraj-enterprise-2027/">
-<link rel="icon" type="image/jpeg" href="s.jpeg"><meta charset="UTF-8">
+<meta property="og:url" content="https://github.io">
+<link rel="icon" type="image/jpeg" href="s.jpeg">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Suraj Enterprise - New Year 2027 Express</title>
 <style>
   body {
-    background-color: #090909;
-    color: #33ff33;
+    background-color: #0d0804;
+    color: #ffaa44;
     font-family: 'Courier New', Courier, monospace;
     margin: 0;
     padding: 20px;
@@ -28,28 +30,58 @@
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 760px;
-    background-color: #000000;
-    border: 2px solid #33ff33;
-    box-shadow: 0 0 25px rgba(51, 255, 51, 0.25);
+    max-width: 780px;
+    background-color: #080401;
+    border: 2px solid #ffaa44;
+    box-shadow: 0 0 25px rgba(255, 170, 68, 0.28);
     padding: 25px;
     border-radius: 4px;
   }
   .dos-header {
-    border-bottom: 1px dashed #33ff33;
-    padding-bottom: 10px;
+    border-bottom: 1px solid #ffaa44;
+    padding-bottom: 12px;
     margin-bottom: 20px;
-    font-size: 14px;
-    color: #a3ffa3;
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    gap: 10px;
   }
+  .brand-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid #ffaa44;
+    object-fit: cover;
+    background: #fff;
+  }
+  .coach-month {
+    font-size: 9.5px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 4px;
+  }
+  .coach-service {
+    font-size: 10.5px;
+    font-weight: bold;
+    line-height: 1.2;
+    min-height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   .prompt-title {
     font-size: 18px;
     font-weight: bold;
     color: #ffffff;
     margin-bottom: 15px;
-    text-shadow: 0 0 8px rgba(51, 255, 51, 0.6);
+    text-shadow: 0 0 8px rgba(255, 170, 68, 0.6);
   }
   .input-group {
     display: flex;
@@ -60,22 +92,22 @@
   .dos-input {
     flex: 1;
     min-width: 220px;
-    background-color: #051405;
-    border: 1px solid #33ff33;
-    color: #33ff33;
+    background-color: #170d04;
+    border: 1px solid #ffaa44;
+    color: #ffbd66;
     padding: 12px 15px;
     font-family: 'Courier New', Courier, monospace;
     font-size: 16px;
     outline: none;
   }
   .dos-input::placeholder {
-    color: #1f7a1f;
+    color: #8a561c;
   }
   .dos-input:focus {
-    box-shadow: 0 0 10px rgba(51, 255, 51, 0.5);
+    box-shadow: 0 0 10px rgba(255, 170, 68, 0.55);
   }
   .btn-run {
-    background-color: #33ff33;
+    background-color: #ffaa44;
     color: #000000;
     border: none;
     padding: 12px 22px;
@@ -88,70 +120,212 @@
   }
   .btn-run:hover {
     background-color: #ffffff;
-    box-shadow: 0 0 15px #33ff33;
+    box-shadow: 0 0 15px #ffaa44;
   }
   .btn-run:disabled {
-    background-color: #184d18;
-    color: #000000;
+    background-color: #5c3912;
+    color: #1a0f04;
     cursor: not-allowed;
   }
+
+  /* =========================================
+     LIGHT ORANGE 12-COACH EXPRESS TRAIN STYLING
+     ========================================= */
   .train-stage {
-    background-color: #050f05;
-    border: 1px solid #1f661f;
-    padding: 15px;
+    background: linear-gradient(180deg, #120902 0%, #1f1004 100%);
+    border: 1px solid #995f1f;
+    padding: 18px 16px;
     margin-bottom: 20px;
     display: none;
+    border-radius: 4px;
+    box-shadow: inset 0 0 18px rgba(255, 170, 68, 0.14);
+  }
+  .express-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #ffe066;
+    margin-bottom: 12px;
+    border-bottom: 1px dashed #7a4b18;
+    padding-bottom: 8px;
   }
   .ascii-train {
     font-size: 12px;
     line-height: 1.2;
-    color: #55ff55;
+    color: #ffbb66;
     white-space: pre;
     overflow-x: hidden;
-    margin-bottom: 12px;
+    margin-bottom: 6px;
   }
-  .track-line {
-    color: #888888;
-    font-size: 13px;
-    letter-spacing: 1px;
-    margin-bottom: 10px;
+  .railway-track {
+    height: 8px;
+    background: repeating-linear-gradient(
+      90deg,
+      #ffaa44 0px,
+      #ffaa44 14px,
+      #2e1a06 14px,
+      #2e1a06 24px
+    );
+    border-top: 2px solid #ffd199;
+    border-bottom: 2px solid #7a4b18;
+    margin-bottom: 18px;
+    animation: trackScroll 0.6s linear infinite;
   }
-  .month-blocks {
+  .railway-track.arrived {
+    animation: none;
+    background: #ffaa44;
+  }
+  @keyframes trackScroll {
+    0% { background-position: 0 0; }
+    100% { background-position: -48px 0; }
+  }
+
+  /* Connected Train Coaches Grid */
+  .train-consist {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
-    gap: 6px;
-    margin-top: 10px;
+    gap: 14px 10px;
+    margin-top: 8px;
   }
-  @media (max-width: 600px) {
-    .month-blocks {
-      grid-template-columns: repeat(4, 1fr);
+  @media (max-width: 640px) {
+    .train-consist {
+      grid-template-columns: repeat(3, 1fr);
     }
   }
-  .block {
-    border: 1px solid #1f5c1f;
-    padding: 6px 4px;
+  .coach {
+    position: relative;
+    border: 1.5px solid #6b4114;
+    border-radius: 6px 6px 2px 2px;
+    padding: 7px 4px 9px 4px;
     text-align: center;
-    font-size: 12px;
-    color: #297a29;
-    background-color: #020802;
-    transition: all 0.25s;
+    background-color: #0d0602;
+    color: #8f581d;
+    transition: all 0.25s ease;
   }
-  .block.active {
-    background-color: #33ff33;
-    color: #000000;
+  /* Coupler bar connecting coaches */
+  .coach:not(:last-child)::after {
+    content: "═";
+    position: absolute;
+    right: -11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6b4114;
     font-weight: bold;
-    box-shadow: 0 0 12px #33ff33;
-    transform: scale(1.05);
+    font-size: 13px;
   }
-  .block.passed {
-    border-color: #33ff33;
-    color: #33ff33;
-    background-color: #0b260b;
+  .coach.passed:not(:last-child)::after,
+  .coach.active:not(:last-child)::after {
+    color: #ffaa44;
   }
+  @media (max-width: 640px) {
+    .coach:nth-child(3n)::after {
+      content: "";
+    }
+  }
+  @media (min-width: 641px) {
+    .coach:nth-child(6n)::after {
+      content: "";
+    }
+  }
+
+  /* Coach roof & windows */
+  .coach-roof {
+    font-size: 9px;
+    letter-spacing: 1px;
+    opacity: 0.75;
+    margin-bottom: 3px;
+  }
+  .coach-windows {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+  .win {
+    width: 10px;
+    height: 7px;
+    border: 1px solid #6b4114;
+    background-color: #170c03;
+    border-radius: 1px;
+  }
+  .coach.passed .win {
+    background-color: #804c14;
+    border-color: #ffaa44;
+  }
+  .coach.active .win {
+    background-color: #ffffff;
+    border-color: #000000;
+    box-shadow: 0 0 6px #ffffff;
+  }
+  .coach-label {
+    font-size: 11px;
+    font-weight: bold;
+  }
+
+  /* Train wheels under each coach */
+  .coach-wheels {
+    display: flex;
+    justify-content: space-around;
+    position: absolute;
+    bottom: -7px;
+    left: 14%;
+    right: 14%;
+  }
+  .wheel {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: #170d04;
+    border: 1.5px solid #8a5419;
+  }
+  .coach.passed .wheel {
+    border-color: #ffaa44;
+    background-color: #422609;
+  }
+  .coach.active .wheel {
+    border-color: #ffffff;
+    background-color: #000000;
+    animation: wheelSpin 0.35s linear infinite;
+  }
+  @keyframes wheelSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* Passed & Active Coach States */
+  .coach.passed {
+    border-color: #ffaa44;
+    color: #ffd199;
+    background-color: #291605;
+    box-shadow: 0 2px 8px rgba(255, 170, 68, 0.18);
+  }
+  .coach.active {
+    background: linear-gradient(180deg, #ffbb66 0%, #f08a1d 100%);
+    border-color: #ffffff;
+    color: #000000;
+    box-shadow: 0 0 18px rgba(255, 170, 68, 0.9);
+    transform: translateY(-3px) scale(1.04);
+    z-index: 2;
+  }
+  /* Front Headlight on Active Coach */
+  .coach.active::before {
+    content: "▶";
+    position: absolute;
+    left: -9px;
+    top: 42%;
+    color: #ffffff;
+    font-size: 11px;
+    text-shadow: 0 0 8px #ffffff;
+  }
+
   .milestone-status {
-    margin-top: 12px;
-    font-size: 14px;
-    color: #a3ffa3;
+    margin-top: 18px;
+    padding: 8px 10px;
+    background-color: #0f0702;
+    border-left: 3px solid #ffaa44;
+    font-size: 13.5px;
+    color: #ffd199;
     min-height: 20px;
   }
   #final-message {
@@ -162,18 +336,18 @@
     color: #ffffff;
   }
   .highlight-gold {
-    color: #ffff55;
+    color: #ffe066;
     font-weight: bold;
   }
-  .highlight-green {
-    color: #33ff33;
+  .highlight-orange {
+    color: #ffaa44;
     font-weight: bold;
   }
   .cursor {
     display: inline-block;
     width: 10px;
     height: 18px;
-    background-color: #33ff33;
+    background-color: #ffaa44;
     animation: blink 0.8s infinite;
     vertical-align: middle;
   }
@@ -184,7 +358,7 @@
   .share-container {
     margin-top: 22px;
     display: none;
-    border-top: 1px dashed #1f661f;
+    border-top: 1px dashed #7a4b18;
     padding-top: 18px;
   }
   .btn-whatsapp {
@@ -234,8 +408,14 @@
 
 <div class="dos-window">
   <div class="dos-header">
-    <span>MS-DOS Prompt - SURAJ_EXPRESS_2027.EXE</span>
-    <span>[v2027.2]</span>
+    <div class="brand-badge">
+      <img src="s.jpeg" alt="Suraj Enterprise" class="brand-logo">
+      <div>
+        <div style="color:#ffffff;font-weight:bold;font-size:15px;">SURAJ ENTERPRISE</div>
+        <div style="color:#ffaa44;font-size:11px;">Innovate • Integrate • Elevate</div>
+      </div>
+    </div>
+    <span style="color:#ffd199;font-size:12px;">[EXPRESS_2027.EXE]</span>
   </div>
 
   <div class="prompt-title">
@@ -248,9 +428,13 @@
   </div>
 
   <div id="trainStage" class="train-stage">
+    <div class="express-header">
+      <span>🚆 SURAJ 2027 EXPRESS — LIVE ROUTE</span>
+      <span id="progressPercent">0% COMPLETED</span>
+    </div>
     <div id="asciiTrain" class="ascii-train"></div>
-    <div class="track-line">========================================================================</div>
-    <div id="monthGrid" class="month-blocks"></div>
+    <div id="railwayTrack" class="railway-track"></div>
+    <div id="monthGrid" class="train-consist"></div>
     <div id="milestoneText" class="milestone-status"></div>
   </div>
 
@@ -258,7 +442,7 @@
 
   <div id="shareContainer" class="share-container">
     <button class="btn-whatsapp" onclick="shareOnWhatsApp()">
-      &#128242; Share on WhatsApp
+      📲 Share on WhatsApp
     </button>
   </div>
 </div>
@@ -267,25 +451,27 @@
   let activeClientName = "Valued Partner";
 
   const journeyStops = [
-    { month: "JAN '26", log: "[STATION 01] Boarding 2026 Express — Kickstarting Digital Vision..." },
-    { month: "FEB '26", log: "[STATION 02] Deploying Modern Web & Mobile App Experiences..." },
-    { month: "MAR '26", log: "[STATION 03] Scaling Secure Cloud Infrastructure..." },
-    { month: "APR '26", log: "[STATION 04] Integrating Smart AI Automation Workflows..." },
-    { month: "MAY '26", log: "[STATION 05] Streamlining Operations with ERP Systems..." },
-    { month: "JUN '26", log: "[STATION 06] Connecting Teams via Custom CRM Solutions..." },
-    { month: "JUL '26", log: "[STATION 07] Powering Enterprise Agility with Microsoft Dynamics 365..." },
-    { month: "AUG '26", log: "[STATION 08] Strategic IT Consulting & Architecture Upgrades..." },
-    { month: "SEP '26", log: "[STATION 09] Amplifying Brand Reach with Digital Marketing..." },
-    { month: "OCT '26", log: "[STATION 10] High-Speed Performance & Zero-Downtime Milestones..." },
-    { month: "NOV '26", log: "[STATION 11] Delivering Excellence & Building Lasting Trust..." },
-    { month: "DEC '26", log: "[STATION 12] Approaching Terminal 2027 — Preparing New Year Bonanza!" }
+    { month: "JAN '26", service: "Web Dev", log: "[JAN '26] 🌐 Web Development — High-Speed Enterprise Portals..." },
+    { month: "FEB '26", service: "Mobile Apps", log: "[FEB '26] 📱 Mobile App Development — Native & Cross-Platform..." },
+    { month: "MAR '26", service: "Cloud Solutions", log: "[MAR '26] ☁️ Cloud Solutions — Scalable & Secure Architecture..." },
+    { month: "APR '26", service: "AI Automation", log: "[APR '26] 🤖 AI Automation — Intelligent Workflow Engines..." },
+    { month: "MAY '26", service: "ERP Systems", log: "[MAY '26] 🏢 ERP Systems — Unified Resource & Operations Control..." },
+    { month: "JUN '26", service: "CRM Solutions", log: "[JUN '26] 📊 CRM Solutions — Smart Customer Lifecycle Pipelines..." },
+    { month: "JUL '26", service: "Dynamics 365", log: "[JUL '26] 💻 Microsoft Dynamics 365 — Connected Business Apps..." },
+    { month: "AUG '26", service: "IT Consulting", log: "[AUG '26] ⚙️ IT Consulting — Digital Transformation Strategy..." },
+    { month: "SEP '26", service: "Digital Mktg", log: "[SEP '26] 📢 Digital Marketing — Data-Driven Brand Growth..." },
+    { month: "OCT '26", service: "Cloud & AI", log: "[OCT '26] 🚀 Cloud + AI Integration — Next-Gen Performance..." },
+    { month: "NOV '26", service: "Enterprise IT", log: "[NOV '26] 🛡️ Full-Stack IT Delivery — Zero-Downtime Reliability..." },
+    { month: "DEC '26", service: "2027 Bonanza", log: "[DEC '26] ✨ Terminal 2027 Reached — Unlocking Your IT Bonanza!" }
   ];
 
   function renderTrainFrame(step) {
     const pad = " ".repeat(step * 3);
+    const smoke = step % 2 === 0 ? "  (o) (O)" : " (O)   (o)";
     return (
+      pad + "    " + smoke + "\n" +
       pad + "      ____  ___________   ___________   ___________\n" +
-      pad + "     |    | |  2026   |   |  SURAJ  |   |  TECH   |\n" +
+      pad + "     |    | |  2027   |   |  SURAJ  |   | EXPRESS |\n" +
       pad + "   __|____|_|_________|___|_________|___|_________|\n" +
       pad + "  /  o  o     o     o       o     o       o     o  \\"
     );
@@ -320,22 +506,38 @@
     const monthGrid = document.getElementById("monthGrid");
     const milestoneText = document.getElementById("milestoneText");
     const asciiTrain = document.getElementById("asciiTrain");
+    const railwayTrack = document.getElementById("railwayTrack");
+    const progressPercent = document.getElementById("progressPercent");
     const finalMessage = document.getElementById("final-message");
     const shareContainer = document.getElementById("shareContainer");
 
     btn.disabled = true;
     btn.innerText = "🚆 Express Running...";
     trainStage.style.display = "block";
+    railwayTrack.classList.remove("arrived");
     shareContainer.style.display = "none";
     finalMessage.innerHTML = "";
+    progressPercent.innerText = "0% COMPLETED";
 
     monthGrid.innerHTML = "";
     journeyStops.forEach((stop, index) => {
-      const div = document.createElement("div");
-      div.className = "block";
-      div.id = "month-" + index;
-      div.innerText = stop.month;
-      monthGrid.appendChild(div);
+      const coach = document.createElement("div");
+      coach.className = "coach";
+      coach.id = "month-" + index;
+      coach.innerHTML = `
+        <div class="coach-month">${stop.month}</div>
+        <div class="coach-windows">
+          <span class="win"></span>
+          <span class="win"></span>
+          <span class="win"></span>
+        </div>
+        <div class="coach-service">${stop.service}</div>
+        <div class="coach-wheels">
+          <span class="wheel"></span>
+          <span class="wheel"></span>
+        </div>
+      `;
+      monthGrid.appendChild(coach);
     });
 
     let currentStep = 0;
@@ -352,9 +554,12 @@
         currBlock.classList.add("active");
         asciiTrain.textContent = renderTrainFrame(currentStep);
         milestoneText.innerText = journeyStops[currentStep].log;
+        const pct = Math.round(((currentStep + 1) / journeyStops.length) * 100);
+        progressPercent.innerText = `${pct}% COMPLETED`;
         currentStep++;
       } else {
         clearInterval(interval);
+        railwayTrack.classList.add("arrived");
         milestoneText.innerText = "[ARRIVED] Destination 2027 Reached Successfully! 🌸🎉";
         showerFlowers();
         showFinalGreeting(activeClientName, btn, finalMessage, shareContainer);
@@ -370,7 +575,7 @@
       "Thank you for being connected with Suraj Enterprise!",
       "Stay for Excellence!",
       "Innovate • Integrate • Elevate!",
-      "\nC:\\SURAJ_ENTERPRISE> Ready for a phenomenal 2027 together!"
+      "\nC:\\SURAJ_ENTERPRISE> Ready for phenomenal 2027 together!"
     ];
 
     const fullText = messageLines.join("\n");
@@ -381,8 +586,8 @@
         let currentStr = fullText.substring(0, i + 1);
         currentStr = currentStr
           .replace(`Happy New Year 2027, ${clientName}!`, `<span class="highlight-gold">Happy New Year 2027, ${clientName}!</span>`)
-          .replace("Suraj Enterprise!", `<span class="highlight-green">Suraj Enterprise!</span>`)
-          .replace("Innovate • Integrate • Elevate!", `<span class="highlight-green">Innovate • Integrate • Elevate!</span>`);
+          .replace("Suraj Enterprise!", `<span class="highlight-orange">Suraj Enterprise!</span>`)
+          .replace("Innovate • Integrate • Elevate!", `<span class="highlight-orange">Innovate • Integrate • Elevate!</span>`);
 
         finalMessage.innerHTML = currentStr + '<span class="cursor"></span>';
         i++;
@@ -397,28 +602,28 @@
     typeWriter();
   }
 
- function shareOnWhatsApp() {
-    const cleanBaseUrl = "https://sharmadocker.github.io/suraj-enterprise-2027/";
+  function shareOnWhatsApp() {
+    const cleanBaseUrl = "https://github.io";
     const shareText =
       `🌸✨ *Happy New Year 2027!* ✨🌸\n\n` +
       `Thank you for being connected with *Suraj Enterprise*!\n` +
       `Stay for Excellence!\n` +
       `*Innovate • Integrate • Elevate!* 🚀\n\n` +
-      `Experience it live here: ${cleanBaseUrl}`;
+      `*Click for Bonanza!*\n` +
+      `${cleanBaseUrl}`;
 
     const waBase = ["https://", "api.", "whatsapp.", "com", "/send?text="].join("");
     const whatsappUrl = waBase + encodeURIComponent(shareText);
     window.location.href = whatsappUrl;
   }
 
-window.addEventListener("DOMContentLoaded", () => {
+  window.addEventListener("DOMContentLoaded", () => {
     const params = new URLSearchParams(window.location.search);
     const urlName = params.get("name");
     if (urlName && urlName.trim() !== "") {
       document.getElementById("clientName").value = urlName.trim();
     }
   });
-
 </script>
 
 </body>
